@@ -1,0 +1,21 @@
+{
+  "AppName": "iPlayer Downloader",
+  "EntryScript": "src\\iPlayer-Downloader.ps1",
+  "Icon": "assets\\iPlayer-Downloader.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "iPlayer-Downloader.ps1": "src\\iPlayer-Downloader.ps1",
+      "New-iPlayerDownloaderShortcut.ps1": "src\\New-iPlayerDownloaderShortcut.ps1",
+      "iPlayer Downloader.cmd": "release\\iPlayer Downloader.cmd",
+      "assets\\iPlayer-Downloader.ico": "assets\\iPlayer-Downloader.ico",
+      "assets\\iPlayer-Downloader.png": "assets\\iPlayer-Downloader.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-iPlayerDownloaderShortcut.ps1"
+  }
+}
