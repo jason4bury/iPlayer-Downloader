@@ -6,7 +6,7 @@
 
 Find and download BBC iPlayer and BBC Sounds programmes with get_iplayer.
 
-![Version](https://img.shields.io/badge/version-v1.00-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/iPlayer-Downloader)
+![Version](https://img.shields.io/badge/version-v1.01-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/iPlayer-Downloader)
 
 ## ✨ Features
 
@@ -38,7 +38,7 @@ iPlayer Downloader is a PowerShell/WPF tool for finding and downloading BBC TV a
 
 ## 📦 Installation
 
-1. Download `iPlayer-Downloader-v1.00.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `iPlayer-Downloader-v1.01.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **iPlayer Downloader.cmd** in the unzipped folder. It makes an **iPlayer Downloader** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 3. If get_iplayer isn't installed, press **Install get_iplayer** at the top of the window.
 

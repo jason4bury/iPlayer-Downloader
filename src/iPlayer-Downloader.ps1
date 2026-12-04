@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "iPlayer Downloader v<version>".
 $script:AppName     = 'iPlayer Downloader'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/iPlayer-Downloader'
@@ -599,7 +599,7 @@ FINDING A PROGRAMME
 TV and Radio list the programmes you can download now, newest first, from the BBC's own programme lists (they cover roughly the last month). Getting them the first time each day takes about half a minute; after that they open at once. Refresh gets them again.
 Type in the Find box to show only the programmes with all the words you type (in the name, episode, channel or description); Clear empties it. The channel list shows one channel, and the order list sorts by newest, A to Z, or the ones leaving iPlayer soonest. Tick "Hide ones I've got" to leave out what you've already downloaded.
 Pick a programme to see its picture and description on the right. GOT IT marks programmes you've already downloaded, IN QUEUE ones waiting to download, and LEAVING SOON ones that leave iPlayer within three days.
-All episodes finds every episode of the picked programme's series that the BBC has now, including older ones not in the lists (they show in the Episodes tab).
+All episodes finds every episode of the picked programme's series that the BBC has now, including older ones not in the lists (they show in the Episodes tab, where Download all adds every one you haven't got to Downloads). Open on the BBC opens the programme's page on BBC iPlayer or BBC Sounds.
 Get from a link... downloads from a BBC iPlayer or BBC Sounds web address you've copied: one episode, or a whole series.
 
 DOWNLOADING
@@ -614,7 +614,7 @@ DOWNLOADED
 Downloaded lists everything downloaded with get_iplayer on this PC, by this app or by typing get_iplayer commands, newest first. Play opens it, Show in folder shows where it is, and Download again gets it again (for example in better quality, or if the file was deleted).
 
 SETTINGS
-Where TV and radio programmes go (Videos\iPlayer and Music\BBC Sounds to start with), whether each programme gets its own folder, the quality (TV: the best there is, up to 1080p, down to small files; radio: up to 320k), subtitles (a .srt file beside the video, or inside it), how many downloads run at once, where get_iplayer is, and the daily get_iplayer check.
+Where TV and radio programmes go (Videos\iPlayer and Music\BBC Sounds to start with), whether each programme gets its own folder, the quality (TV: the best there is, up to 1080p, down to small files; radio: up to 320k), subtitles (a .srt file beside the video, or inside it), how many downloads run at once, where get_iplayer is (Change folder... picks it; Find it again forgets that and looks in the usual places), and the daily get_iplayer check (Check for a newer one now checks straight away).
 
 KEYS
 Ctrl+F goes to the Find box. Enter downloads the picked programme. In Downloads, Delete stops or removes the picked download.

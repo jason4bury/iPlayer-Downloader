@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-04
+
+### Changed
+- Help names Download all, Open on the BBC, and the get_iplayer buttons in Settings (Change folder..., Find it again, Check for a newer one now).
+
 ## [1.00] - 2026-12-03
 First release.
 
