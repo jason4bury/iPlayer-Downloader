@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "iPlayer Downloader v<version>".
 $script:AppName     = 'iPlayer Downloader'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/iPlayer-Downloader'
@@ -744,8 +744,8 @@ iPlayer Downloader finds and downloads BBC TV programmes (from BBC iPlayer) and 
 You need to be in the UK. You need a TV Licence to download BBC TV programmes, just as you do to watch them on iPlayer; radio programmes don't need one.
 
 GET_IPLAYER
-If get_iplayer isn't on this PC, the app says so at the top: Install get_iplayer fetches the newest installer from get_iplayer's own page on GitHub, checks it, and starts it (Windows asks if it can make changes). If it's installed somewhere unusual, I have it somewhere else... lets you show the app the folder.
-Once a day the app checks whether there's a newer get_iplayer, and offers to update it. You can turn that off in Settings.
+If get_iplayer isn't on this PC, the app says so at the top: Install get_iplayer fetches the newest installer from get_iplayer's own page on GitHub, checks it, and starts it (Windows asks if it can make changes). If it's installed somewhere unusual, I have it somewhere else... lets you show the app the folder. What's get_iplayer? opens get_iplayer's own help pages on the web.
+Once a day the app checks whether there's a newer get_iplayer, and offers to update it. Not now hides that offer until the next time the app opens. You can turn the check off in Settings.
 
 FINDING A PROGRAMME
 TV and Radio list the programmes you can download now, newest first, from the BBC's own programme lists (they cover roughly the last month). Getting them the first time each day takes about half a minute; after that they open at once. Refresh gets them again.
@@ -767,6 +767,7 @@ Downloaded lists everything downloaded with get_iplayer on this PC, by this app 
 
 SETTINGS
 Where TV and radio programmes go (Videos\iPlayer and Music\BBC Sounds to start with), whether each programme gets its own folder, the quality (TV: the best there is, up to 1080p, down to small files; radio: up to 320k), subtitles (a .srt file beside the video, or inside it), how many downloads run at once, where get_iplayer is (Change folder... picks it; Find it again forgets that and looks in the usual places), and the daily get_iplayer check (Check for a newer one now checks straight away).
+Untick "Check for a newer get_iplayer once a day" to stop the daily check. get_iplayer's website opens get_iplayer's own help pages on the web.
 
 KEYS
 Ctrl+F goes to the Find box. Enter downloads the picked programme. In Downloads, Delete stops or removes the picked download.

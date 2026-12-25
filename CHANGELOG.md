@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.03] - 2026-12-25
+
+### Changed
+- **Help** now names every button: What's get_iplayer?, Not now, get_iplayer's website and the "Check for a newer get_iplayer once a day" tick.
+
 ## [1.02] - 2026-12-13
 
 ### Changed
