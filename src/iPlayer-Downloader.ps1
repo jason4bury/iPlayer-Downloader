@@ -341,11 +341,11 @@ function Test-DarkLook {
 }
 $script:Dark = Test-DarkLook
 $script:Palette = if ($script:Dark) {
-    @{ Page = '#0E1116'; Card = '#161B22'; Line = '#2A323D'; Ink = '#E9EEF3'; Soft = '#97A3B1'; Accent = '#9DB2CC'; AccentInk = '#0E1116'
+    @{ Page = '#0E1116'; Card = '#161B22'; Line = '#2A323D'; ScrollThumb = '#2A323D'; Ink = '#E9EEF3'; Soft = '#97A3B1'; Accent = '#9DB2CC'; AccentInk = '#0E1116'
        Field = '#0B0E12'; Hover = '#1E252E'; Select = '#26303B'; Good = '#4CC38A'; Warn = '#FF8F6B'; Bad = '#FF7A7A'; Band = '#222A33'
        Lime = '#FFB347'; LimeInk = '#1A1206'; Tile = '#26303B'; TileInk = '#FFB347' }
 } else {
-    @{ Page = '#F3F5F7'; Card = '#FFFFFF'; Line = '#D8DEE5'; Ink = '#161B22'; Soft = '#525C69'; Accent = '#44546A'; AccentInk = '#FFFFFF'
+    @{ Page = '#F3F5F7'; Card = '#FFFFFF'; Line = '#D8DEE5'; ScrollThumb = '#848C97'; Ink = '#161B22'; Soft = '#525C69'; Accent = '#44546A'; AccentInk = '#FFFFFF'
        Field = '#FFFFFF'; Hover = '#EBEFF3'; Select = '#DDE4EB'; Good = '#1E8A57'; Warn = '#B4441A'; Bad = '#B3261E'; Band = '#E3E8ED'
        Lime = '#E69B00'; LimeInk = '#1A1206'; Tile = '#44546A'; TileInk = '#FFB347' }
 }
@@ -416,7 +416,7 @@ $script:Styles = @'
     </Style>
     <Style x:Key="BuThumb" TargetType="Thumb">
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
-        <Border x:Name="T" CornerRadius="4" Background="{Line}"/>
+        <Border x:Name="T" CornerRadius="4" Background="{ScrollThumb}"/>
         <ControlTemplate.Triggers>
           <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="T" Property="Background" Value="{Soft}"/></Trigger>
           <Trigger Property="IsDragging" Value="True"><Setter TargetName="T" Property="Background" Value="{Accent}"/></Trigger>
