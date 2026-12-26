@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "iPlayer Downloader v<version>".
 $script:AppName     = 'iPlayer Downloader'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/iPlayer-Downloader'
@@ -334,7 +334,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no Windows look setting saved: use the light look
         }
         default { return $false }
     }
@@ -1069,10 +1069,10 @@ namespace IpCore
                     System.IO.File.WriteAllBytes(tmp, bytes);
                     if (!System.IO.File.Exists(f)) System.IO.File.Move(tmp, f); else System.IO.File.Delete(tmp);
                 }
-                else { try { System.IO.File.SetLastWriteTime(f, DateTime.Now); } catch { } }
+                else { try { System.IO.File.SetLastWriteTime(f, DateTime.Now); } catch { /* only keeps the cache fresh */ } }
                 p.SetThumb(f, big);
             }
-            catch { }
+            catch { /* no picture: the card shows none */ }
         }
         public static void Prune(int days)
         {
@@ -1080,9 +1080,9 @@ namespace IpCore
             {
                 if (Dir == "" || !Directory.Exists(Dir)) return;
                 DateTime old = DateTime.Now.AddDays(-days);
-                foreach (var f in new DirectoryInfo(Dir).GetFiles()) if (f.LastWriteTime < old || f.Name.EndsWith(".part")) { try { f.Delete(); } catch { } }
+                foreach (var f in new DirectoryInfo(Dir).GetFiles()) if (f.LastWriteTime < old || f.Name.EndsWith(".part")) { try { f.Delete(); } catch { /* in use: removed next time */ } }
             }
-            catch { }
+            catch { /* best effort tidy of the picture cache */ }
         }
     }
 
@@ -1204,7 +1204,7 @@ namespace IpCore
         void Finish()
         {
             // WaitForExit() with no time would wait for this very reader to finish: a deadlock.
-            try { if (proc.WaitForExit(120000)) ExitCode = proc.ExitCode; } catch { }
+            try { if (proc.WaitForExit(120000)) ExitCode = proc.ExitCode; } catch { /* already ended */ }
             Done = true;
         }
         public string[] Take()
@@ -1225,7 +1225,7 @@ namespace IpCore
                 psi.UseShellExecute = false; psi.CreateNoWindow = true;
                 using (var k = Process.Start(psi)) k.WaitForExit(10000);
             }
-            catch { try { proc.Kill(); } catch { } }
+            catch { try { proc.Kill(); } catch { /* already ended */ } }
         }
     }
 
@@ -1531,7 +1531,7 @@ namespace IpCore
                     }
                 }
             }
-            catch { }
+            catch { /* unreadable script: version unknown */ }
             return "";
         }
     }
