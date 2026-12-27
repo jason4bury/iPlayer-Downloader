@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "iPlayer Downloader v<version>".
 $script:AppName     = 'iPlayer Downloader'
-$script:AppVersion  = '1.04'
+$script:AppVersion  = '1.05'
 $script:Description = 'PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/iPlayer-Downloader'
@@ -739,70 +739,141 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 iPlayer Downloader finds and downloads BBC TV programmes (from BBC iPlayer) and radio programmes (from BBC Sounds), so you can watch or listen later without the internet, on any player or TV. It's a friendly window on get_iplayer, the free downloader that does the actual work.
 You need to be in the UK. You need a TV Licence to download BBC TV programmes, just as you do to watch them on iPlayer; radio programmes don't need one.
+## get_iplayer
+- If get_iplayer isn't on this PC, the app says so at the top: Install get_iplayer fetches the newest installer from get_iplayer's own page on GitHub, checks it, and starts it (Windows asks if it can make changes).
+- If it's installed somewhere unusual, I have it somewhere else... lets you show the app the folder.
+- What's get_iplayer? opens get_iplayer's own help pages on the web.
+- Once a day the app checks whether there's a newer get_iplayer, and offers to update it. Not now hides that offer until the next time the app opens. You can turn the check off in Settings.
 
-GET_IPLAYER
-If get_iplayer isn't on this PC, the app says so at the top: Install get_iplayer fetches the newest installer from get_iplayer's own page on GitHub, checks it, and starts it (Windows asks if it can make changes). If it's installed somewhere unusual, I have it somewhere else... lets you show the app the folder. What's get_iplayer? opens get_iplayer's own help pages on the web.
-Once a day the app checks whether there's a newer get_iplayer, and offers to update it. Not now hides that offer until the next time the app opens. You can turn the check off in Settings.
-
-FINDING A PROGRAMME
+=== Finding
+## The lists
 TV and Radio list the programmes you can download now, newest first, from the BBC's own programme lists (they cover roughly the last month). Getting them the first time each day takes about half a minute; after that they open at once. Refresh gets them again.
-Type in the Find box to show only the programmes with all the words you type (in the name, episode, channel or description); Clear empties it. The channel list shows one channel, and the order list sorts by newest, A to Z, or the ones leaving iPlayer soonest. Tick "Hide ones I've got" to leave out what you've already downloaded.
-Pick a programme to see its picture and description on the right. GOT IT marks programmes you've already downloaded, IN QUEUE ones waiting to download, and LEAVING SOON ones that leave iPlayer within three days.
-All episodes finds every episode of the picked programme's series that the BBC has now, including older ones not in the lists (they show in the Episodes tab, where Download all adds every one you haven't got to Downloads). Open on the BBC opens the programme's page on BBC iPlayer or BBC Sounds.
-Get from a link... downloads from a BBC iPlayer or BBC Sounds web address you've copied: one episode, or a whole series.
+## Narrowing them down
+- Type in the Find box to show only the programmes with all the words you type (in the name, episode, channel or description); Clear empties it.
+- The channel list shows one channel, and the order list sorts by newest, A to Z, or the ones leaving iPlayer soonest.
+- Tick "Hide ones I've got" to leave out what you've already downloaded.
+## A programme
+Pick a programme to see its picture and description on the right.
+- GOT IT marks programmes you've already downloaded, IN QUEUE ones waiting to download, and LEAVING SOON ones that leave iPlayer within three days.
+- All episodes finds every episode of the picked programme's series that the BBC has now, including older ones not in the lists (they show in the Episodes tab, where Download all adds every one you haven't got to Downloads).
+- Open on the BBC opens the programme's page on BBC iPlayer or BBC Sounds.
+- Get from a link... downloads from a BBC iPlayer or BBC Sounds web address you've copied: one episode, or a whole series.
 
-DOWNLOADING
-Download (or double-click, or Enter) adds the picked programme to Downloads, on the right. Pick several with Ctrl or Shift to add them all. They download one after another (or more at once, in Settings), with a progress bar and the time left. TV programmes come down as the picture and the sound separately, then are put together into one .mp4; radio programmes are .m4a.
-Stop stops the picked download (the part-done file is removed). Try again starts a stopped or failed one again. What happened shows what get_iplayer said, which helps when a download fails. Play opens a finished download, Show in folder shows it in File Explorer, and Clear finished tidies the list.
+=== Downloading
+## Downloads
+Download (or double-click, or Enter) adds the picked programme to Downloads, on the right. Pick several with Ctrl or Shift to add them all.
+- They download one after another (or more at once, in Settings), with a progress bar and the time left.
+- TV programmes come down as the picture and the sound separately, then are put together into one .mp4; radio programmes are .m4a.
+## The buttons
+- Stop stops the picked download (the part-done file is removed). Try again starts a stopped or failed one again.
+- What happened shows what get_iplayer said, which helps when a download fails.
+- Play opens a finished download, Show in folder shows it in File Explorer, and Clear finished tidies the list.
 If you close the app while downloads are waiting, they carry on the next time it opens (one that was half done starts again).
-
-FOLLOWING
-Follow adds the picked programme to Following, which lists every episode of the programmes you follow. Get new ones downloads the episodes you haven't got yet. Tick "Download new episodes when the app opens" and it does that by itself each time the app opens. Stop following takes the picked programme off.
-
-DOWNLOADED
+## Following
+- Follow adds the picked programme to Following, which lists every episode of the programmes you follow.
+- Get new ones downloads the episodes you haven't got yet.
+- Tick "Download new episodes when the app opens" and it does that by itself each time the app opens.
+- Stop following takes the picked programme off.
+## Downloaded
 Downloaded lists everything downloaded with get_iplayer on this PC, by this app or by typing get_iplayer commands, newest first. Play opens it, Show in folder shows where it is, and Download again gets it again (for example in better quality, or if the file was deleted).
 
-SETTINGS
-Where TV and radio programmes go (Videos\iPlayer and Music\BBC Sounds to start with), whether each programme gets its own folder, the quality (TV: the best there is, up to 1080p, down to small files; radio: up to 320k), subtitles (a .srt file beside the video, or inside it), how many downloads run at once, where get_iplayer is (Change folder... picks it; Find it again forgets that and looks in the usual places), and the daily get_iplayer check (Check for a newer one now checks straight away).
-Untick "Check for a newer get_iplayer once a day" to stop the daily check. get_iplayer's website opens get_iplayer's own help pages on the web.
-
-KEYS
-Ctrl+F goes to the Find box. Enter downloads the picked programme. In Downloads, Delete stops or removes the picked download.
-
-LOOK
+=== More
+## Settings
+- Where TV and radio programmes go (Videos\iPlayer and Music\BBC Sounds to start with), and whether each programme gets its own folder.
+- The quality (TV: the best there is, up to 1080p, down to small files; radio: up to 320k).
+- Subtitles (a .srt file beside the video, or inside it), and how many downloads run at once.
+- Where get_iplayer is (Change folder... picks it; Find it again forgets that and looks in the usual places).
+- The daily get_iplayer check (Check for a newer one now checks straight away). Untick "Check for a newer get_iplayer once a day" to stop the daily check.
+- get_iplayer's website opens get_iplayer's own help pages on the web.
+## Keys
+- Ctrl+F goes to the Find box.
+- Enter downloads the picked programme.
+- In Downloads, Delete stops or removes the picked download.
+## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
-
-WHAT'S SENT OVER THE INTERNET
+## What's sent over the internet
 get_iplayer talks to the BBC to get the programme lists and the programmes. The app fetches programme pictures and episode details from the BBC, and checks get_iplayer's page on GitHub once a day for a newer version. Nothing about you is sent anywhere. Your settings, followed programmes and the pictures it keeps stay on this PC.
 This app is not made by, or connected with, the BBC.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="720" Height="660" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@.Replace('STYLES', $script:Styles)
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z_ ?''-]+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush $(if ($script:Dark) { 'Lime' } else { 'Accent' }) }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
