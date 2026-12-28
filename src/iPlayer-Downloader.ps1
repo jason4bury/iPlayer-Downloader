@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "iPlayer Downloader v<version>".
 $script:AppName     = 'iPlayer Downloader'
-$script:AppVersion  = '1.05'
+$script:AppVersion  = '1.06'
 $script:Description = 'PowerShell/WPF tool for finding and downloading BBC iPlayer and BBC Sounds programmes'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/iPlayer-Downloader'
@@ -798,6 +798,8 @@ The Look button switches between Light, Dark and the same as Windows, from the n
 ## What's sent over the internet
 get_iplayer talks to the BBC to get the programme lists and the programmes. The app fetches programme pictures and episode details from the BBC, and checks get_iplayer's page on GitHub once a day for a newer version. Nothing about you is sent anywhere. Your settings, followed programmes and the pictures it keeps stay on this PC.
 This app is not made by, or connected with, the BBC.
+## Opening Help
+Press F1 (or the Help button) to open this Help.
 '@
 
 function Show-Help {
@@ -2628,7 +2630,7 @@ STYLES
       <DockPanel VerticalAlignment="Center">
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <Button x:Name="BtnLook" Style="{StaticResource Small}"/>
-          <Button x:Name="BtnHelp" Content="Help" Style="{StaticResource Small}"/>
+          <Button x:Name="BtnHelp" Content="Help" ToolTip="Help (F1)" Style="{StaticResource Small}"/>
           <Button x:Name="BtnAbout" Content="About" Style="{StaticResource Small}" Margin="0"/>
         </StackPanel>
         <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{Soft}" Margin="0,0,16,0"/>
@@ -2894,6 +2896,7 @@ try {
         Set-Status 'Look saved. It is used the next time the app starts.'
     })
     $ui.BtnHelp.Add_Click({ Show-Help })
+    $window.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'F1') { $e.Handled = $true; Show-Help } })
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
     $ui.BtnSettings.Add_Click({ Invoke-Safely { Show-Settings } })
     $ui.BtnQuality.Add_Click({ Invoke-Safely { Show-Settings } })
